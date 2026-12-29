@@ -994,7 +994,7 @@ local function imageFor(name)
 end
 
 local LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABmJLR0QA/wD/AP+gvaeTAAADAklEQVR4nO3dQU4bQRCF4ZocBFm5ia+SJcqNchhOkgg4RRaEysYtEckxnpmq7no9/7fxAgRFvWcWdnvGDAAAAAAAAAAAAAAAABjB3U/ufho9x2dU5pTi7g/u/tPdX9z96+h5/kdlTikfltqUXK7KnFKuLLXkclXmlHJjqaWWqzKnlDuWWmK5KnNKWbHUoctVmVPKhqUOWa7KnFJ2LLXrclXmlBKw1C7LVZlTSuBSU5erMqeUhKWmLFdlTimJSw1drsqcUjosNWS5KnNK6bjUXctVmVPKgKVuWq7KnFIGLnXVclXmjLL0+CXu/mBmT2Y2ut2vZnZeluXXtS+qzBkpvQCFltpcXa7KnNFSC1Bwqc0/y1WZM0NaAQovtXk1s7OZvSnMmVWClAJcDkU+mVn1w5HPl0eFOc/Lsjzf8b2rhBdA4JmvKuU/QWgBCD9deAnCCkD43YSWIKQAhN9dWAl2F4Dwhwkpwa4CEP5wu0uwuQCEX8auEmwqAOGXs7kEqwtA+GVtKsGqAhB+ed3eRQQAAAAAAIAYXgmcy+pXAnkvYB757wU0lKCcfu8GNpSgjP7nARpKMNy4E0ENJRhm/JnAhhJ0V+dUcEMJuqn3uYCGEqSr+8mghhKkqf/ZwIYShEs763fk6wOo0Ls+QEMJdtM/5Rt41a13d38c/fd8xt2/ufsftauFpTpKCQj/htlLQPh3mLUEhL/CbCUg/A1mKQHh76BeAsIPoFoCwg+kVgLCT6BSAsJPVL0EhN9B1RIQfkfVSkD4A1QpAeEPNLoEhF/AqBIQfiG9S0D4BfUqAeEXll0CwheQVYIjh9/lxpGRAg+aupl9N7PfZvbDzL7s/HmSBzjlCmCxdyV7vzzuDT/trl7ZJAtgtY6cSz7zp3C0Gz3jCm71jhElIPxqOpaA8KvqUALCry6xBISvIqEEhK8msASEryqgBISvbkcJCH8WG0pA+LNZUQLCn9UdJSD82d0oAeEfxZUSEP7RfCgB4R+Vu58up4sAAAAAAAAAAAAAAACAOfwF8IPt+G6LpXEAAAAASUVORK5CYII="
-local LOGO_FILE = "Mystrix/logo_v1.png"
+local LOGO_FILE = "Volt/logo_v1.png"
 local LogoAsset
 
 function logoImage()
@@ -1003,7 +1003,7 @@ function logoImage()
 	local getAsset = typeof(getcustomasset) == "function" and getcustomasset or (typeof(getsynasset) == "function" and getsynasset) or nil
 	if not getAsset or typeof(writefile) ~= "function" or typeof(isfile) ~= "function" then return nil end
 	local ok, result = pcall(function()
-		ensureFolder("Mystrix")
+		ensureFolder("Volt")
 		if not isfile(LOGO_FILE) then writefile(LOGO_FILE, b64decode(LOGO_B64)) end
 		return getAsset(LOGO_FILE)
 	end)
@@ -4488,9 +4488,9 @@ function Window:DeleteConfig(name)
 end
 
 local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-local CODE_PREFIX = "MYSTRIX:"
+local CODE_PREFIX = "Volt:"
 local DISCORD_INVITE = "soon"
-local LOADER_URL = "https://raw.githubusercontent.com/ummarxfarooq/mystrix-hub/refs/heads/main/loader"
+local LOADER_URL = "https://raw.githubusercontent.com/ummarxfarooq/Volt-hub/refs/heads/main/loader"
 
 local function b64encode(data)
 	local out = {}
@@ -4564,7 +4564,7 @@ function Window:ImportConfig(code)
 	return ok
 end
 
-local AUTOLOAD_PATH = "Mystrix/autoload.txt"
+local AUTOLOAD_PATH = "Volt/autoload.txt"
 local AutoloadMemory
 
 local function readAutoload(folder)
