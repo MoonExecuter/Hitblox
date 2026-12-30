@@ -5411,9 +5411,21 @@ function Blossom.new(options)
 	}, screen)
 	win.Holder = holder
 	win.Scale = new("UIScale", { Scale = 0.97 })
-	local root = new("Frame", { Bg = "Background", Active = true, Size = Dim2(1, 0, 1, 0), Radius = Metrics.WindowRadius, Border = "Outline" }, holder)
+	local root = new("Frame", { Bg = "Background", Active = true, Size = Dim2(1, 0, 1, 0), Radius = Metrics.WindowRadius, Border = "Outline", ClipsDescendants = true }, holder)
 	addShadow(root, "Large")
 	win.Root = root
+	-- Full-window background image (kept behind the library controls).
+	win.BackgroundImage = new("ImageLabel", {
+		Name = "WindowBackgroundImage",
+		Image = "rbxassetid://17582945598",
+		Position = Dim2(0, 0, 0, 0),
+		Size = Dim2(1, 0, 1, 0),
+		ScaleType = Enum.ScaleType.Crop,
+		BackgroundTransparency = 1,
+		ImageTransparency = 0.2,
+		ZIndex = 1,
+		Radius = Metrics.WindowRadius,
+	}, root)
 	win.Fader = newFader(holder)
 	win.ModalButton = new("TextButton", { Modal = true, Size = Offset(1, 1) }, holder)
 
@@ -5609,6 +5621,5 @@ function Blossom.new(options)
 	end
 
 	return win
-end
-
+end				
 return Blossom
