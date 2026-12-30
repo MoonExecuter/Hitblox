@@ -4489,7 +4489,7 @@ end
 
 local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 local CODE_PREFIX = "Volt:"
-local DISCORD_INVITE = "soon"
+local DISCORD_INVITE = "https://discord.gg/kNfPBr5dj"
 local LOADER_URL = "https://raw.githubusercontent.com/ummarxfarooq/Volt-hub/refs/heads/main/loader"
 
 local function b64encode(data)
